@@ -16,14 +16,14 @@ resource "aws_instance" "mongodb" {
 
 resource "terraform_data" "bootstrap" {
   triggers_replace = [
-    aws_instance.mongodb.id,
+    aws_instance.mongodb.id
     
   ]
 
   connection {
     type        = "ssh"
     user        = "ec2_user"
-    password = "DevOps321"
+    password    = "DevOps321"
     host        = aws_instance.mongodb.private_ip  # Note: Use 'self' to avoid circular dependencies
   }
 
