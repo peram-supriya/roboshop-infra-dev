@@ -2,7 +2,7 @@ resource "aws_instance" "mongodb" {
     ami = local.ami_id
     instance_type = "t3.micro"
     subnet_id = local.database_subnet_id
-    vpc_security_group_ids = local.mongodb_sg_id
+    vpc_security_group_ids = [local.mongodb_sg_id]
     #iam_instance_profile = aws_iam_instance_profile.bastin.name
 
     tags = merge(
